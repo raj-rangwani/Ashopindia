@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --color-ink: #1b1918;
+  --color-paper: #faf7f0;
+  --color-sand: #efe9dc;
+  --color-mustard: #d2a80c;
+  --color-mustard-soft: #f6e7ab;
+  --color-teal: #2f6f66;
+  --color-teal-soft: #dcebe7;
+  --color-denim: #17233a;
+  --color-rust: #a8432b;
+  --animate-rise: rise 0.2s ease-out both;
+  --animate-pop: pop 0.3s ease-out;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 40% { transform: scale(1.4); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1%, -1%); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-mustard); outline-offset: 2px; }
+  button, summary, [type="submit"] { cursor: pointer; }
+}
+
+/* Shared button shapes; utilities so that variants can be built from them. */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition disabled:opacity-50; }
+@utility b { @apply inline-flex items-center justify-center gap-1.5 rounded px-3 py-1.5 text-[0.8125rem] font-bold transition disabled:opacity-50; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.22em] text-teal; }
+  /* A dashed "stitch" line, borrowed from denim seams. */
+  .stitch { background-image: repeating-linear-gradient(90deg, var(--color-mustard) 0 10px, transparent 10px 17px); height: 2px; }
+  .denim {
+    background-color: var(--color-denim);
+    background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px);
+  }
+  /* The line between this app and Tally; it moves while they are connected. */
+  .wire { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 9px, transparent 9px) 0 0 / 17px 100%; }
+  .wire-live { background-image: linear-gradient(90deg, var(--color-mustard) 0 10px, transparent 10px); animation: flow 0.8s linear infinite; }
+  @keyframes flow { to { background-position-x: 17px; } }
+  @media (prefers-reduced-motion: reduce) { .wire-live { animation: none; } }
+  .btn-dark { @apply btn bg-ink text-paper hover:bg-teal; }
+  .btn-gold { @apply btn bg-mustard text-ink hover:brightness-110; }
+  .btn-line { @apply btn border border-current hover:bg-ink hover:text-paper; }
+
+  /* The ERP keeps to three colours: navy, gold and white. Red is only for late, urgent and errors. */
+  .erp {
+    --color-ink: #17233a;
+    --color-teal: #2b4a7e;
+    --color-teal-soft: #e7edf8;
+    background:
+      radial-gradient(55rem 32rem at 100% 0, rgb(210 168 12 / 0.13), transparent 62%),
+      radial-gradient(55rem 36rem at 0 100%, rgb(43 74 126 / 0.13), transparent 62%),
+      #f5f3ee;
+  }
+  .erp .panel {
+    border: 1px solid rgb(23 35 58 / 0.07);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #fff, #fdfbf6);
+    box-shadow: 0 1px 2px rgb(23 35 58 / 0.05), 0 20px 40px -26px rgb(23 35 58 / 0.5);
+  }
+  .erp .grad-navy {
+    color: #fff;
+    background-color: #17233a;
+    background-image: linear-gradient(135deg, #2f4b7c 0%, #17233a 55%, #0e1729 100%);
+    box-shadow: 0 16px 30px -16px rgb(23 35 58 / 0.75);
+  }
+  .erp .grad-navy.weave {
+    background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px), linear-gradient(135deg, #2f4b7c 0%, #17233a 55%, #0e1729 100%);
+  }
+  .erp .grad-gold, .erp .btn-gold {
+    color: #17233a;
+    background-color: #d2a80c;
+    background-image: linear-gradient(135deg, #f8e084 0%, #dfb419 46%, #bd9306 100%);
+    box-shadow: 0 14px 26px -14px rgb(176 137 6 / 0.85);
+  }
+  /* An inner box of a list screen, and the ticket cards lying in it. */
+  .erp .well { --well: #e9eef7; border: 1px solid rgb(23 35 58 / 0.09); border-radius: 1.5rem; background: var(--well); box-shadow: inset 0 2px 10px -5px rgb(23 35 58 / 0.3); }
+  .erp .ticket { position: relative; overflow: hidden; border: 1px solid rgb(23 35 58 / 0.1); border-radius: 1.5rem; background: #fff; box-shadow: 0 20px 34px -24px rgb(23 35 58 / 0.65); }
+  /* The tear-off part: below the ticket on a phone, beside it on a wide screen. */
+  .erp .stub { position: relative; box-shadow: none; border-top: 2px dashed rgb(210 168 12 / 0.65); }
+  @media (min-width: 64rem) { .erp .stub { border-top: 0; border-left: 2px dashed rgb(210 168 12 / 0.65); } }
+  .notch { position: absolute; z-index: 1; width: 1.5rem; height: 1.5rem; border-radius: 9999px; background: var(--well); box-shadow: inset 0 0 0 1px rgb(23 35 58 / 0.12); }
+  .erp .lift { transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }
+  .erp .lift:hover { transform: translateY(-3px); box-shadow: 0 24px 38px -22px rgb(23 35 58 / 0.65); }
+  /* A band of light crosses the button on hover. */
+  .erp .shine, .erp .btn-gold { position: relative; overflow: hidden; }
+  .erp .shine::after, .erp .btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+  }
+  .erp .shine:hover::after, .erp .btn-gold:hover::after { transform: translateX(120%); }
+  .erp .card { border-radius: 1.25rem; box-shadow: 0 1px 2px rgb(23 35 58 / 0.05), 0 18px 36px -26px rgb(23 35 58 / 0.5); }
+  .erp .b-primary { background-image: linear-gradient(135deg, #2f4b7c, #17233a 60%); box-shadow: 0 10px 20px -12px rgb(23 35 58 / 0.8); }
+
+  /* Management screens */
+  .card { @apply min-w-0 rounded-md border border-slate-200 bg-white p-3 shadow-xs sm:p-4; }
+  .input { @apply w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none transition focus:border-teal focus:ring-3 focus:ring-teal/15; }
+  .label { @apply mb-0.5 block text-xs font-bold text-slate-600; }
+  .b-primary { @apply b bg-ink text-white hover:bg-teal; }
+  .b-ghost { @apply b border border-black/15 bg-white hover:border-ink; }
+  .b-danger { @apply b border border-rust/30 text-rust hover:bg-rust hover:text-white; }
+  .table { @apply w-full min-w-max border-collapse text-left text-[0.8125rem]; }
+  .table th { @apply border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-slate-600; }
+  .table td { @apply border border-slate-200 px-2.5 py-1.5 align-top; }
+  .table tbody tr:nth-child(even) { @apply bg-slate-50/70; }
+  .table tbody tr:hover { @apply bg-teal-soft/50; }
+  .num { @apply text-right tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.shown { opacity: 1; transform: none; }
+@media (scripting: none) { .reveal { opacity: 1; transform: none; } }
+@media print { .erp { padding: 0 !important; background: #fff !important; } aside, header, nav, .no-print { display: none !important; } main { padding: 0 !important; margin: 0 !important; } }
+
+/* Printing an open job card prints only that card. */
+@media print {
+  body:has(.print-area) * { visibility: hidden; }
+  body:has(.print-area) .print-area, body:has(.print-area) .print-area * { visibility: visible; }
+  .print-area { position: absolute !important; top: 0; left: 0; height: auto !important; overflow: visible !important; box-shadow: none !important; }
+}

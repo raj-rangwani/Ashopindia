@@ -1,0 +1,6 @@
+{
+  "appUrl": "https://your-ashop-address.example",
+  "key": "same value as TALLY_CONNECTOR_KEY on the server",
+  "tallyUrl": "http://localhost:9000",
+  "pollSeconds": 5
+}
